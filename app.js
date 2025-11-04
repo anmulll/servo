@@ -16,26 +16,32 @@ firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
 
 // Ambil elemen dari HTML
-const slider = document.getElementById("servoSlider");
-const posLabel = document.getElementById("servoPos");
+const btn0 = document.getElementById("btn-0");
+const btn90 = document.getElementById("btn-90");
+const statusLabel = document.getElementById("status");
 
 // Fungsi untuk mengirim data ke Firebase
-function updateServoPosition(pos) {
+function setServoPosition(pos) {
   console.log("Mengirim posisi:", pos);
+  statusLabel.textContent = `Mengirim perintah ${pos}° ke Firebase...`;
   
   // Tulis data ke Firebase di path '/servo'
   database.ref('/servo').set({
-    posisi: parseInt(pos) // ubah ke integer
+    posisi: pos // Kita pakai 'posisi' agar ESP32 tidak perlu diubah
+  })
+  .then(() => {
+    statusLabel.textContent = `Perintah ${pos}° berhasil dikirim!`;
+  })
+  .catch((error) => {
+    statusLabel.textContent = `Error: ${error.message}`;
   });
 }
 
-// Tambahkan event listener ke slider
-slider.addEventListener('input', (e) => {
-  const newPosition = e.target.value;
-  
-  // Update label di website
-  posLabel.textContent = newPosition;
-  
-  // Kirim nilai baru ke Firebase
-  updateServoPosition(newPosition);
+// Tambahkan event listener ke tombol
+btn0.addEventListener('click', () => {
+  setServoPosition(0); // Kirim angka 0
+});
+
+btn90.addEventListener('click', () => {
+  setServoPosition(90); // Kirim angka 90
 });
