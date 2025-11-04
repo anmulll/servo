@@ -7,16 +7,28 @@
   <style>
     body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; padding-top: 50px; }
     h1 { color: #333; }
-    .slider-container { width: 80%; max-width: 500px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    input[type=range] { width: 100%; height: 30px; }
-    #servoPos { font-size: 2em; font-weight: bold; color: #007BFF; margin-top: 15px; }
+    .container { width: 80%; max-width: 500px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    button {
+      width: 100%;
+      padding: 20px;
+      font-size: 1.5em;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+    }
+    #btn-0 { background-color: #007BFF; }
+    #btn-90 { background-color: #28a745; }
+    #status { margin-top: 20px; font-style: italic; color: #555; }
   </style>
 </head>
 <body>
-  <h1>Kontrol Servo via Vercel & Firebase</h1>
-  <div class="slider-container">
-    <input type="range" min="0" max="180" value="90" id="servoSlider">
-    <p>Posisi Servo: <span id="servoPos">90</span>&deg;</p>
+  <h1>Kontrol Servo via Vercel</h1>
+  <div class="container">
+    <button id="btn-0">Gerak ke 0&deg;</button>
+    <button id="btn-90">Gerak ke 90&deg;</button>
+    <p id="status">Klik tombol untuk mengirim perintah...</p>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
