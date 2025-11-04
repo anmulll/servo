@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontrol Servo ESP32</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; padding-top: 50px; }
+    h1 { color: #333; }
+    .slider-container { width: 80%; max-width: 500px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    input[type=range] { width: 100%; height: 30px; }
+    #servoPos { font-size: 2em; font-weight: bold; color: #007BFF; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <h1>Kontrol Servo via Vercel & Firebase</h1>
+  <div class="slider-container">
+    <input type="range" min="0" max="180" value="90" id="servoSlider">
+    <p>Posisi Servo: <span id="servoPos">90</span>&deg;</p>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+  
+  <script src="app.js"></script>
+</body>
+</html>
